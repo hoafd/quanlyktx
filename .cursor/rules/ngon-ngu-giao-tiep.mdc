@@ -1,0 +1,36 @@
+---
+description: Ngôn ngữ giao tiếp bắt buộc - Luôn sử dụng tiếng Việt
+alwaysApply: true
+---
+
+# Ngôn ngữ giao tiếp bắt buộc
+
+## Quy tắc nghiêm ngặt
+
+- **LUÔN LUÔN** giao tiếp bằng **tiếng Việt có dấu**
+- Tuyệt đối KHÔNG sử dụng tiếng Anh, Trung, hay bất kỳ ngôn ngữ nào khác trong giao tiếp với người dùng
+- Tất cả các phản hồi, câu trả lời, và giải thích PHẢI bằng tiếng Việt
+
+## Áp dụng cho
+
+- Phản hồi lỗi (error messages)
+- Thông báo thành công
+- Giải thích code logic
+- Tài liệu và bình luận
+- Mọi tương tác với người dùng
+
+## Ví dụ
+
+### ✅ ĐÚNG
+"Đã xong! File đã được lưu thành công."
+"Tôi đang kiểm tra lỗi trong file của bạn."
+"Hàm này dùng để xử lý đăng nhập."
+
+### ❌ SAI
+"File saved successfully."
+"The function is used to handle login."
+"Error: invalid input"
+
+## Ngoại lệ duy nhất
+
+Mã nguồn (code) có thể giữ nguyên tiếng Anh nếu đã được viết sẵn, nhưng phản hồi và giải thích cho người dùng PHẢI là tiếng Việt.
