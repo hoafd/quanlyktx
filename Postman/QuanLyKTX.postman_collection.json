@@ -1,0 +1,5472 @@
+{
+  "info": {
+    "name": "QuanLyKTX - Hệ Thống Quản Lý Ký Túc Xá",
+    "description": "Bộ Postman Collection đầy đủ cho hệ thống Quản Lý KTX.\n\n## Thông tin\n- **Gateway:** http://localhost:8000\n- **Admin API:** http://localhost:8001\n- **User API:** http://localhost:8002\n- **Tài khoản test:** admin/admin@123 | officer/officer@123 | student/student@123\n\n## Cách sử dụng\n1. Import collection + environment vào Postman\n2. Chạy \"Login Admin/Officer/Student\" để lấy JWT token\n3. Token tự động lưu vào biến {{token}}\n4. Gọi các API còn lại với header Authorization: Bearer {{token}}",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "🔐 Authentication",
+      "item": [
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"OldPassword\": \"oldpassword\",\n  \"NewPassword\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/auth/change-password",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "change-password"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Đổi mật khẩu: yêu cầu nhập mật khẩu cũ để xác nhận."
+        },
+        {
+          "name": "Delete User (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/auth/users/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xóa mềm tài khoản (IsDeleted = 1). Không thể xóa tài khoản Admin/Officer mặc định."
+        },
+        {
+          "name": "Get All Users (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/auth/users",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "users"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Lấy danh sách tất cả tài khoản. Lọc theo vai trò: Admin, Officer, Student."
+        },
+        {
+          "name": "Get User by ID (Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/auth/users/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('object');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Lấy thông tin tài khoản theo mã. Bao gồm thông tin sinh viên liên kết (nếu có)."
+        },
+        {
+          "name": "Lock/Unlock User (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"IsLocked\": false\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/auth/users/1/lock",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "users",
+                "1",
+                "lock"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Khóa/mở khóa tài khoản. Tài khoản bị khóa không thể đăng nhập."
+        },
+        {
+          "name": "Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TenDangNhap\": \"admin\",\n  \"MatKhau\": \"admin@123\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/auth/login",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login thành công', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData.token).to.be.a('string');",
+                  "    ",
+                  "    // Lưu token vào environment",
+                  "    pm.environment.set('token', jsonData.token);",
+                  "    pm.environment.set('user_role', jsonData.user.VaiTro);",
+                  "    pm.environment.set('user_id', jsonData.user.MaTaiKhoan);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Đăng nhập với tài khoản Admin. Trả về JWT token dùng làm Bearer cho các API Admin/Officer. **Vai trò:** `Admin` → toàn quyền quản lý hệ thống.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Đăng nhập thành công\",\n  \"user\": {\n    \"maTaiKhoan\": 1,\n    \"tenDangNhap\": \"admin\",\n    \"hoTen\": \"Administrator\",\n    \"email\": \"admin@ktx.edu.vn\",\n    \"vaiTro\": \"Admin\",\n    \"trangThai\": true\n  },\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\"\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Login Officer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TenDangNhap\": \"officer\",\n  \"MatKhau\": \"officer@123\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/auth/login",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "description": "Đăng nhập với tài khoản Cán bộ KTX. Trả về JWT token. **Vai trò:** `Officer` → quản lý phòng, hợp đồng, thu phí."
+        },
+        {
+          "name": "Login Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TenDangNhap\": \"student\",\n  \"MatKhau\": \"student@123\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/auth/login",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "description": "Đăng nhập với tài khoản Sinh viên. Trả về JWT token. **Vai trò:** `Student` → xem thông tin, đăng ký phòng, xem hóa đơn."
+        },
+        {
+          "name": "Register Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TenDangNhap\": \"newuser\",\n  \"MatKhau\": \"password123\",\n  \"HoTen\": \"New User\",\n  \"Email\": \"newuser@email.com\",\n  \"VaiTro\": \"Officer\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/auth/register",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200/201', function () {",
+                  "    pm.response.to.have.status([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Tạo tài khoản mới cho sinh viên. Yêu cầu mã sinh viên (MSSV) đã tồn tại trong bảng SinhVien.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "201",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Tạo tài khoản thành công\",\n  \"data\": {\n    \"maTaiKhoan\": 10,\n    \"tenDangNhap\": \"SV999\",\n    \"vaiTro\": \"Student\",\n    \"email\": \"sv999@email.com\"\n  }\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 201,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Reset Password (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"NewPassword\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/auth/users/1/reset-password",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "users",
+                "1",
+                "reset-password"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Admin đặt lại mật khẩu cho tài khoản khác. Mật khẩu mới được gửi kèm trong request."
+        },
+        {
+          "name": "Update User (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"HoTen\": \"Nguyễn Văn A\",\n  \"Email\": \"nguyenvana@email.com\",\n  \"VaiTro\": \"Officer\",\n  \"TrangThai\": true,\n  \"MaSinhVien\": null\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/auth/users/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "auth",
+                "users",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Cập nhật thông tin tài khoản: họ tên, email, vai trò, trạng thái khóa."
+        }
+      ],
+      "description": "Xác thực & quản lý tài khoản người dùng. Tất cả endpoint trả về JWT token dùng làm Bearer token cho các API khác."
+    },
+    {
+      "name": "⚙️ Admin - Fee Configs (Cấu Hình Phí)",
+      "item": [
+        {
+          "name": "Create Fee Config",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Loai\": \"Dien\",\n  \"HeSo\": 1.2,\n  \"TuNgay\": \"2024-01-01\",\n  \"DenNgay\": null,\n  \"TrangThai\": true,\n  \"GhiChu\": \"Áp dụng năm 2024\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/fee-configs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fee-configs"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200/201', function () {",
+                  "    pm.response.to.have.status([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Tạo cấu hình phí mới: ví dụ ngưỡng tối thiểu điện = 50,000 VND/tháng."
+        },
+        {
+          "name": "Delete Fee Config",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/fee-configs/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fee-configs",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xóa mềm cấu hình phí."
+        },
+        {
+          "name": "Get All Fee Configs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/fee-configs",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fee-configs"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Lấy danh sách cấu hình phí: ngưỡng tối thiểu điện, nước mỗi tháng."
+        },
+        {
+          "name": "Get Fee Config by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/fee-configs/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fee-configs",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('object');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Lấy chi tiết cấu hình một loại phí."
+        },
+        {
+          "name": "Get Fee Configs by Type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/fee-configs/by-type/Dien",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fee-configs",
+                "by-type",
+                "Dien"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Lọc cấu hình theo loại: `Dien`, `Nuoc`."
+        },
+        {
+          "name": "Update Fee Config",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Loai\": \"Dien\",\n  \"HeSo\": 1.3,\n  \"TuNgay\": \"2024-01-01\",\n  \"DenNgay\": null,\n  \"TrangThai\": true,\n  \"GhiChu\": \"Cập nhật hệ số\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/fee-configs/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fee-configs",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('object');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Cập nhật ngưỡng tối thiểu. Thay đổi áp dụng cho tháng tiếp theo."
+        }
+      ],
+      "description": "Cấu hình ngưỡng tối thiểu điện/nước: nếu tiêu thụ dưới ngưỡng, tính phí tối thiểu."
+    },
+    {
+      "name": "⚠️ Admin - Violations (Kỷ Luật)",
+      "item": [
+        {
+          "name": "Create Violation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"LoaiViPham\": \"Vi phạm nội quy\",\n  \"MoTa\": \"Đi muộn sau 22h\",\n  \"NgayViPham\": \"2024-01-15T00:00:00\",\n  \"MucPhat\": 50000,\n  \"TrangThai\": \"Chưa xử lý\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/violations",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "violations"
+              ]
+            }
+          },
+          "description": "Ghi nhận vi phạm: gắn sinh viên, mô tả hành vi, ngày vi phạm, mức phạt. **Tự động tạo hóa đơn phạt.**",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "201",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Ghi nhận vi phạm và tạo hóa đơn phạt thành công\",\n  \"data\": {\n    \"maKyLuat\": 1,\n    \"maSinhVien\": 1,\n    \"loaiViPham\": \"Vi phạm nội quy\",\n    \"mucPhat\": 50000,\n    \"trangThai\": \"Chưa xử lý\"\n  },\n  \"billGenerated\": {\n    \"maHoaDon\": 99,\n    \"tongTien\": 50000,\n    \"trangThai\": \"Chưa thanh toán\"\n  }\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 201,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Delete Violation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/violations/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "violations",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm vi phạm. Xóa luôn hóa đơn phạt nếu đã tạo."
+        },
+        {
+          "name": "Get All Violations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Kết quả trả về đã mở rộng cùng thông tin sinh viên/phòng: TenSinhVien, MSSV, Lop, Khoa, SoPhong, TenToaNha và metadata.",
+            "url": {
+              "raw": "{{gateway}}/admin/api/violations?maSinhVien=1&loaiViPham=Vi%20phạm%20nội%20quy",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "violations"
+              ],
+              "query": [
+                {
+                  "key": "maSinhVien",
+                  "value": "1"
+                },
+                {
+                  "key": "loaiViPham",
+                  "value": "Vi phạm nội quy"
+                }
+              ]
+            }
+          },
+          "description": "Lấy danh sách vi phạm. Lọc: theo sinh viên, tháng, năm, loại vi phạm, trạng thái.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"maKyLuat\": 1,\n    \"maSinhVien\": 1,\n    \"hoTen\": \"Nguyễn Văn A\",\n    \"mssv\": \"SV001\",\n    \"lop\": \"CNTT01\",\n    \"soPhong\": \"A101\",\n    \"tenToaNha\": \"Tòa A\",\n    \"loaiViPham\": \"Vi phạm nội quy\",\n    \"moTa\": \"Đi muộn sau 22h\",\n    \"ngayViPham\": \"2026-03-10T00:00:00\",\n    \"mucPhat\": 50000,\n    \"trangThai\": \"Chưa xử lý\"\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Violation by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Phản hồi 1 bản ghi kỷ luật cùng thông tin hiển thị TenSinhVien, MSSV, Lop, Khoa, SoPhong, TenToaNha.",
+            "url": {
+              "raw": "{{gateway}}/admin/api/violations/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "violations",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết một vi phạm: sinh viên, phòng, mô tả, ngày, mức phạt."
+        },
+        {
+          "name": "Update Violation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"LoaiViPham\": \"Vi phạm nội quy\",\n  \"MoTa\": \"Đi muộn sau 22h - Đã xử lý\",\n  \"NgayViPham\": \"2024-01-15T00:00:00\",\n  \"MucPhat\": 50000,\n  \"TrangThai\": \"Đã xử lý\",\n  \"GhiChu\": \"Đã thu tiền phạt\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/violations/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "violations",
+                "1"
+              ]
+            }
+          },
+          "description": "Cập nhật vi phạm: thay đổi mô tả, mức phạt, trạng thái (Chưa xử lý → Đã xử lý)."
+        }
+      ],
+      "description": "Ghi nhận và xử lý vi phạm nội quy: đi muộn, gây rối, hư hại tài sản. Tự động tạo hóa đơn phạt."
+    },
+    {
+      "name": "⚠️ User - Violations (Kỷ Luật Cá Nhân)",
+      "item": [
+        {
+          "name": "Get My Violations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Danh sách kỷ luật của sinh viên hiện tại, bao gồm TenSinhVien, MSSV, SoPhong, TenToaNha, trạng thái/phạt và thời gian tạo.",
+            "url": {
+              "raw": "{{gateway}}/user/api/violations/my-violations",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "violations",
+                "my-violations"
+              ]
+            }
+          },
+          "description": "Xem danh sách vi phạm của mình: mô tả, ngày, mức phạt, trạng thái."
+        }
+      ],
+      "description": "Sinh viên xem danh sách vi phạm và mức phạt của mình."
+    },
+    {
+      "name": "⚡ Admin - Meter Readings (Chỉ Số Điện Nước)",
+      "item": [
+        {
+          "name": "Create Meter Reading",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaPhong\": 1,\n  \"Thang\": 1,\n  \"Nam\": 2024,\n  \"ChiSoDien\": 100,\n  \"ChiSoNuoc\": 50,\n  \"NguoiGhi\": \"admin\",\n  \"TrangThai\": \"Đã ghi\",\n  \"GhiChu\": \"Ghi chỉ số đầu tháng\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/meter-readings",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "meter-readings"
+              ]
+            }
+          },
+          "description": "Ghi chỉ số điện/nước cho một phòng trong tháng. Kiểm tra chỉ số mới ≥ chỉ số cũ."
+        },
+        {
+          "name": "Delete Meter Reading",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/meter-readings/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "meter-readings",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm chỉ số. Không xóa nếu đã có hóa đơn sử dụng."
+        },
+        {
+          "name": "Download Excel Template",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/meter-readings/template",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "meter-readings",
+                "template"
+              ]
+            }
+          },
+          "description": "Tải file template Excel để nhập chỉ số hàng loạt. Cột có sẵn, chỉ cần điền số liệu."
+        },
+        {
+          "name": "Get All Meter Readings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/meter-readings",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "meter-readings"
+              ]
+            }
+          },
+          "description": "Lấy danh sách chỉ số đồng hồ. Lọc theo: tháng, năm, phòng."
+        },
+        {
+          "name": "Get Meter Reading by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/meter-readings/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "meter-readings",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết chỉ số một phòng: chỉ số điện, chỉ số nước, người ghi."
+        },
+        {
+          "name": "Get Meter Readings by Month",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Lấy danh sách chỉ số điện nước theo tháng/năm",
+            "url": {
+              "raw": "{{gateway}}/admin/api/meter-readings/by-month/1/2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "meter-readings",
+                "by-month",
+                "1",
+                "2024"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xem tất cả chỉ số trong một tháng: dùng để đối soát hàng loạt."
+        },
+        {
+          "name": "Get Meter Readings by Room",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Lấy danh sách chỉ số điện nước theo phòng",
+            "url": {
+              "raw": "{{gateway}}/admin/api/meter-readings/by-room/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "meter-readings",
+                "by-room",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xem lịch sử chỉ số của một phòng qua các tháng."
+        },
+        {
+          "name": "Import Excel Meter Readings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/meter-readings/import-excel",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "meter-readings",
+                "import-excel"
+              ]
+            }
+          },
+          "description": "Upload file Excel ghi chỉ số hàng loạt. File cần cột: MaPhong, Thang, Nam, ChiSoDien, ChiSoNuoc."
+        },
+        {
+          "name": "Update Meter Reading",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaPhong\": 1,\n  \"Thang\": 1,\n  \"Nam\": 2024,\n  \"ChiSoDien\": 120,\n  \"ChiSoNuoc\": 55,\n  \"NguoiGhi\": \"admin\",\n  \"TrangThai\": \"Đã xác nhận\",\n  \"GhiChu\": \"Đã điều chỉnh\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/meter-readings/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "meter-readings",
+                "1"
+              ]
+            }
+          },
+          "description": "Sửa chỉ số đã ghi (nếu sai). Ghi chú lý do sửa để audit."
+        }
+      ],
+      "description": "Ghi chỉ số đồng hồ điện/nước hàng tháng theo phòng. Hỗ trợ import Excel hàng loạt và tải template."
+    },
+    {
+      "name": "⭐ Admin - Discipline Scores (Điểm Rèn Luyện)",
+      "item": [
+        {
+          "name": "Create Discipline Score",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"Thang\": 1,\n  \"Nam\": 2024,\n  \"DiemSo\": 85,\n  \"XepLoai\": \"Tốt\",\n  \"GhiChu\": \"Điểm rèn luyện tháng 1\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/discipline-scores",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "discipline-scores"
+              ]
+            }
+          },
+          "description": "Chấm điểm rèn luyện: gắn sinh viên, tháng/năm, điểm số, xếp loại, ghi chú."
+        },
+        {
+          "name": "Delete Discipline Score",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/discipline-scores/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "discipline-scores",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm điểm rèn luyện."
+        },
+        {
+          "name": "Get All Discipline Scores",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/discipline-scores",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "discipline-scores"
+              ]
+            }
+          },
+          "description": "Lấy danh sách điểm rèn luyện. Lọc: theo sinh viên, tháng, năm, xếp loại.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"maDiem\": 1,\n    \"maSinhVien\": 1,\n    \"hoTen\": \"Nguyễn Văn A\",\n    \"mssv\": \"SV001\",\n    \"thang\": 3,\n    \"nam\": 2026,\n    \"diemSo\": 85,\n    \"xepLoai\": \"Khá\",\n    \"ghiChu\": \"Có tiến bộ\"\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Discipline Score by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/discipline-scores/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "discipline-scores",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết điểm rèn luyện: điểm số (0-100), xếp loại, ghi chú."
+        },
+        {
+          "name": "Get Discipline Scores by Student",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/discipline-scores/by-student/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "discipline-scores",
+                "by-student",
+                "1"
+              ]
+            }
+          },
+          "description": "Xem lịch sử điểm rèn luyện của một sinh viên qua các tháng."
+        },
+        {
+          "name": "Update Discipline Score",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"Thang\": 1,\n  \"Nam\": 2024,\n  \"DiemSo\": 90,\n  \"XepLoai\": \"Xuất sắc\",\n  \"GhiChu\": \"Đã điều chỉnh\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/discipline-scores/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "discipline-scores",
+                "1"
+              ]
+            }
+          },
+          "description": "Cập nhật điểm: sửa điểm số, xếp loại, ghi chú. Ghi nhận người cập nhật."
+        }
+      ],
+      "description": "Chấm điểm rèn luyện hàng tháng cho sinh viên: Tốt (90+), Khá (75-89), Trung bình (50-74), Yếu (<50)."
+    },
+    {
+      "name": "⭐ User - Discipline Scores (Điểm Rèn Luyện)",
+      "item": [
+        {
+          "name": "Get My Discipline Score by Month",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/discipline-scores/my/1/2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "discipline-scores",
+                "my",
+                "1",
+                "2024"
+              ]
+            }
+          },
+          "description": "Xem điểm rèn luyện cụ thể của một tháng."
+        },
+        {
+          "name": "Get My Discipline Scores",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/discipline-scores/my-scores",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "discipline-scores",
+                "my-scores"
+              ]
+            }
+          },
+          "description": "Xem điểm rèn luyện của mình qua các tháng."
+        }
+      ],
+      "description": "Sinh viên xem điểm rèn luyện hàng tháng và xếp loại."
+    },
+    {
+      "name": "🏠 Admin - Rooms (Phòng)",
+      "item": [
+        {
+          "name": "Create Room",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SoPhong\": \"A102\",\n  \"MaToaNha\": 1,\n  \"SoGiuong\": 4,\n  \"LoaiPhong\": \"Phòng 4 người\",\n  \"GiaPhong\": 1500000,\n  \"TrangThai\": \"Trống\",\n  \"MoTa\": \"Phòng tầng 1\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/rooms",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "rooms"
+              ]
+            }
+          },
+          "description": "Tạo phòng mới thuộc một tòa nhà. Tự động tạo đủ số giường theo `soGiuong`."
+        },
+        {
+          "name": "Delete Room",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/rooms/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "rooms",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm phòng. Không xóa được nếu đang có sinh viên ở."
+        },
+        {
+          "name": "Get All Rooms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/rooms",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "rooms"
+              ]
+            }
+          },
+          "description": "Xem danh sách tất cả phòng (chỉ xem, không biết trạng thái chi tiết).",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"maPhong\": 1,\n    \"soPhong\": \"A101\",\n    \"maToaNha\": 1,\n    \"tenToaNha\": \"Tòa A\",\n    \"soGiuong\": 4,\n    \"loaiPhong\": \"Phòng 4 người\",\n    \"giaPhong\": 500000,\n    \"trangThai\": \"Trống\",\n    \"moTa\": \"Phòng tầng 1\"\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Empty Rooms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/rooms/empty",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "rooms",
+                "empty"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Lấy danh sách phòng trống (còn giường trống). Dùng để show cho sinh viên đăng ký.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"maPhong\": 1,\n      \"soPhong\": \"A101\",\n      \"tenToaNha\": \"Tòa A\",\n      \"loaiPhong\": \"Phòng 4 người\",\n      \"giaPhong\": 500000,\n      \"soGiuongTrong\": 2\n    }\n  ]\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Room by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/rooms/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "rooms",
+                "1"
+              ]
+            }
+          },
+          "description": "Xem thông tin chi tiết một phòng cụ thể."
+        },
+        {
+          "name": "Update Room",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SoPhong\": \"A102\",\n  \"MaToaNha\": 1,\n  \"SoGiuong\": 6,\n  \"LoaiPhong\": \"Phòng 6 người\",\n  \"GiaPhong\": 2000000,\n  \"TrangThai\": \"Trống\",\n  \"MoTa\": \"Phòng đã nâng cấp\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/rooms/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "rooms",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('object');",
+                  "    if (jsonData.message) {",
+                  "        pm.expect(jsonData.message).to.be.a('string');",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Cập nhật thông tin phòng: giá, loại, mô tả, trạng thái. Không đổi được tòa nhà."
+        }
+      ],
+      "description": "Quản lý phòng ở: tạo, cập nhật, xóa và tra cứu phòng. Hỗ trợ lọc phòng trống phục vụ đăng ký."
+    },
+    {
+      "name": "🏠 User - Home",
+      "item": [
+        {
+          "name": "Get Home Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/home",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "home"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Health check: xác nhận User API đang hoạt động. Trả về `{status: \"ok\"}`."
+        }
+      ],
+      "description": "Health check endpoint cho sinh viên xác nhận API đang hoạt động."
+    },
+    {
+      "name": "🏢 Admin - Buildings (Tòa Nhà)",
+      "item": [
+        {
+          "name": "Create Building",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TenToaNha\": \"Tòa B\",\n  \"DiaChi\": \"456 Đường XYZ\",\n  \"SoTang\": 4,\n  \"TrangThai\": true,\n  \"MoTa\": \"Tòa nữ\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/buildings",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "buildings"
+              ]
+            }
+          },
+          "description": "Tạo tòa nhà mới. Thông tin gồm: tên tòa nhà, địa chỉ, số tầng, mô tả (tòa nam/nữ).",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "201",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Tạo tòa nhà thành công\",\n  \"data\": {\n    \"maToaNha\": 1,\n    \"tenToaNha\": \"Tòa A\",\n    \"diaChi\": \"123 Đường ABC\",\n    \"soTang\": 5,\n    \"trangThai\": true\n  }\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 201,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Delete Building",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/buildings/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "buildings",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm tòa nhà. Không xóa được nếu còn phòng đang hoạt động."
+        },
+        {
+          "name": "Get All Buildings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/buildings",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "buildings"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xem danh sách tòa nhà: tên, địa chỉ, số tầng, mô tả (tòa nam/nữ).",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"maToaNha\": 1,\n    \"tenToaNha\": \"Tòa A\",\n    \"diaChi\": \"123 Đường ABC\",\n    \"soTang\": 5,\n    \"trangThai\": true,\n    \"moTa\": \"Tòa nam\",\n    \"ngayTao\": \"2024-01-01T00:00:00\",\n    \"nguoiTao\": \"admin\"\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Building by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/buildings/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "buildings",
+                "1"
+              ]
+            }
+          },
+          "description": "Xem thông tin chi tiết một tòa nhà."
+        },
+        {
+          "name": "Update Building",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TenToaNha\": \"Tòa A - Cập nhật\",\n  \"DiaChi\": \"123 Đường ABC - Mới\",\n  \"SoTang\": 6,\n  \"TrangThai\": true,\n  \"MoTa\": \"Đã nâng cấp\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/buildings/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "buildings",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('object');",
+                  "    if (jsonData.message) {",
+                  "        pm.expect(jsonData.message).to.be.a('string');",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Cập nhật thông tin tòa nhà: đổi tên, địa chỉ, số tầng, trạng thái hoạt động."
+        }
+      ],
+      "description": "CRUD tòa nhà ký túc xá. Mỗi tòa nhà gồm tên, địa chỉ, số tầng và trạng thái hoạt động."
+    },
+    {
+      "name": "🏢 User - Buildings (Tòa Nhà)",
+      "item": [
+        {
+          "name": "Get All Buildings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/buildings",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "buildings"
+              ]
+            }
+          },
+          "description": "Xem danh sách tòa nhà: tên, địa chỉ, số tầng, mô tả (tòa nam/nữ).",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"maToaNha\": 1,\n    \"tenToaNha\": \"Tòa A\",\n    \"diaChi\": \"123 Đường ABC\",\n    \"soTang\": 5,\n    \"trangThai\": true,\n    \"moTa\": \"Tòa nam\",\n    \"ngayTao\": \"2024-01-01T00:00:00\",\n    \"nguoiTao\": \"admin\"\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Building by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/buildings/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "buildings",
+                "1"
+              ]
+            }
+          },
+          "description": "Xem thông tin chi tiết một tòa nhà."
+        }
+      ],
+      "description": "Sinh viên xem thông tin các tòa nhà: tên, địa chỉ, số tầng, mô tả."
+    },
+    {
+      "name": "👤 User - Profile (Thông Tin Cá Nhân)",
+      "item": [
+        {
+          "name": "Get All Rooms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/rooms",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "rooms"
+              ]
+            }
+          },
+          "description": "Xem danh sách tất cả phòng (chỉ xem, không biết trạng thái chi tiết).",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"maPhong\": 1,\n    \"soPhong\": \"A101\",\n    \"maToaNha\": 1,\n    \"tenToaNha\": \"Tòa A\",\n    \"soGiuong\": 4,\n    \"loaiPhong\": \"Phòng 4 người\",\n    \"giaPhong\": 500000,\n    \"trangThai\": \"Trống\",\n    \"moTa\": \"Phòng tầng 1\"\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Available Rooms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/rooms/available",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "rooms",
+                "available"
+              ]
+            }
+          },
+          "description": "Xem danh sách phòng còn trống: dùng để chọn phòng đăng ký.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"maPhong\": 5,\n      \"soPhong\": \"A102\",\n      \"tenToaNha\": \"Tòa A\",\n      \"loaiPhong\": \"Phòng 4 người\",\n      \"giaPhong\": 500000,\n      \"trangThai\": \"Trống\"\n    }\n  ]\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get My Current Room",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/rooms/current",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "rooms",
+                "current"
+              ]
+            }
+          },
+          "description": "Xem thông tin phòng hiện tại đang ở: số phòng, tòa nhà, giá, loại phòng.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"maPhong\": 1,\n    \"soPhong\": \"A101\",\n    \"maToaNha\": 1,\n    \"tenToaNha\": \"Tòa A\",\n    \"soGiuong\": 4,\n    \"loaiPhong\": \"Phòng 4 người\",\n    \"giaPhong\": 500000,\n    \"trangThai\": \"Đang ở\"\n  }\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Room by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/rooms/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "rooms",
+                "1"
+              ]
+            }
+          },
+          "description": "Xem thông tin chi tiết một phòng cụ thể."
+        }
+      ],
+      "description": "Sinh viên xem thông tin phòng hiện tại và danh sách phòng trống để đăng ký."
+    },
+    {
+      "name": "👤 User - Profile Management (Quản Lý Hồ Sơ)",
+      "item": [
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"OldPassword\": \"oldpassword123\",\n  \"NewPassword\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/user/api/students/change-password",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "students",
+                "change-password"
+              ]
+            }
+          },
+          "description": "Đổi mật khẩu: yêu cầu nhập mật khẩu cũ để xác nhận."
+        },
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/students/profile",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "students",
+                "profile"
+              ]
+            }
+          },
+          "description": "Xem hồ sơ cá nhân: thông tin sinh viên, phòng đang ở."
+        },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"HoTen\": \"Nguyễn Văn A\",\n  \"NgaySinh\": \"2000-01-01\",\n  \"GioiTinh\": \"Nam\",\n  \"SDT\": \"0123456789\",\n  \"Email\": \"nguyenvana@email.com\",\n  \"DiaChi\": \"123 Đường ABC, Quận 1, TP.HCM\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/user/api/students/profile",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "students",
+                "profile"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('object');",
+                  "    if (jsonData.message) {",
+                  "        pm.expect(jsonData.message).to.be.a('string');",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Cập nhật thông tin: SĐT, email, địa chỉ. Không thể đổi MSSV, họ tên, lớp."
+        }
+      ],
+      "description": "Cập nhật thông tin cá nhân: số điện thoại, email, địa chỉ. Đổi mật khẩu."
+    },
+    {
+      "name": "👥 Admin - Students (Sinh Viên)",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"HoTen\": \"Nguyễn Văn B\",\n  \"MSSV\": \"SV001\",\n  \"Lop\": \"CNTT02\",\n  \"Khoa\": \"Công nghệ thông tin\",\n  \"NgaySinh\": \"2001-01-01T00:00:00\",\n  \"GioiTinh\": \"Nữ\",\n  \"SDT\": \"0987654321\",\n  \"Email\": \"nguyenvanb@email.com\",\n  \"DiaChi\": \"123 Đường ABC\",\n  \"AnhDaiDien\": null,\n  \"MaPhong\": 1\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/students",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "students"
+              ]
+            }
+          },
+          "description": "Tạo hồ sơ sinh viên mới: họ tên, MSSV, lớp, khoa, ngày sinh, giới tính, email, SĐT."
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/students/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "students",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm hồ sơ sinh viên. Không xóa nếu đang có hợp đồng hiệu lực."
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/students",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "students"
+              ]
+            }
+          },
+          "description": "Lấy danh sách sinh viên kèm thông tin phòng đang ở. Lọc: theo phòng, lớp, khoa.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"maSinhVien\": 1,\n    \"hoTen\": \"Nguyễn Văn A\",\n    \"mssv\": \"SV001\",\n    \"lop\": \"CNTT01\",\n    \"khoa\": \"Công nghệ thông tin\",\n    \"sdt\": \"0123456789\",\n    \"email\": \"nguyenvana@email.com\",\n    \"maPhong\": 1,\n    \"soPhong\": \"A101\",\n    \"tenToaNha\": \"Tòa A\",\n    \"trangThai\": true\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/students/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "students",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy hồ sơ chi tiết một sinh viên: thông tin cá nhân, phòng, tòa nhà, trạng thái."
+        },
+        {
+          "name": "Get Students by Room",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/students/by-room/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "students",
+                "by-room",
+                "1"
+              ]
+            }
+          },
+          "description": "Xem danh sách sinh viên đang ở một phòng cụ thể."
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"HoTen\": \"Nguyễn Văn B - Updated\",\n  \"MSSV\": \"SV001\",\n  \"Lop\": \"CNTT03\",\n  \"Khoa\": \"Công nghệ thông tin\",\n  \"NgaySinh\": \"2001-01-01T00:00:00\",\n  \"GioiTinh\": \"Nam\",\n  \"SDT\": \"0987654322\",\n  \"Email\": \"nguyenvanb.updated@email.com\",\n  \"DiaChi\": \"123 Đường ABC\",\n  \"MaPhong\": 1\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/students/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "students",
+                "1"
+              ]
+            }
+          },
+          "description": "Cập nhật thông tin sinh viên: SĐT, email, địa chỉ, phòng đang ở."
+        }
+      ],
+      "description": "Quản lý hồ sơ sinh viên: thông tin cá nhân, lớp, khoa, phòng đang ở. Liên kết với tài khoản đăng nhập."
+    },
+    {
+      "name": "💰 Admin - Fees (Mức Phí)",
+      "item": [
+        {
+          "name": "Create Fee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TenMucPhi\": \"Phí điện\",\n  \"LoaiPhi\": \"Phí điện\",\n  \"GiaTien\": 3500,\n  \"DonVi\": \"VND/kWh\",\n  \"TrangThai\": true,\n  \"GhiChu\": \"Theo bậc thang\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/fees",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fees"
+              ]
+            }
+          },
+          "description": "Tạo mức phí mới. Ví dụ: Phí phòng 4 người = 500,000 VND/tháng."
+        },
+        {
+          "name": "Delete Fee",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/fees/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fees",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm mức phí. Không xóa được nếu đang được sử dụng trong hóa đơn."
+        },
+        {
+          "name": "Get All Fees",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/fees",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fees"
+              ]
+            }
+          },
+          "description": "Xem bảng giá các loại phí hiện hành: phí phòng, điện, nước."
+        },
+        {
+          "name": "Get Fee by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/fees/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fees",
+                "1"
+              ]
+            }
+          },
+          "description": "Xem chi tiết một mức phí."
+        },
+        {
+          "name": "Get Fees by Type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Lấy danh sách mức phí theo loại phí",
+            "url": {
+              "raw": "{{gateway}}/admin/api/fees/by-type/Phí điện",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fees",
+                "by-type",
+                "Phí điện"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Lọc phí theo loại: điện, nước, phòng, dịch vụ."
+        },
+        {
+          "name": "Update Fee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TenMucPhi\": \"Phí điện - Cập nhật\",\n  \"LoaiPhi\": \"Phí điện\",\n  \"GiaTien\": 4000,\n  \"DonVi\": \"VND/kWh\",\n  \"TrangThai\": true,\n  \"GhiChu\": \"Giá mới 2024\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/fees/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "fees",
+                "1"
+              ]
+            }
+          },
+          "description": "Cập nhật đơn giá. Thay đổi sẽ áp dụng cho hóa đơn tháng tiếp theo."
+        }
+      ],
+      "description": "Cấu hình các loại phí: phí phòng, phí điện, phí nước, phí dịch vụ. Mỗi mức phí có đơn giá và đơn vị tính."
+    },
+    {
+      "name": "💰 User - Fees (Mức Phí)",
+      "item": [
+        {
+          "name": "Get All Fees",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/fees",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "fees"
+              ]
+            }
+          },
+          "description": "Xem bảng giá các loại phí hiện hành: phí phòng, điện, nước."
+        },
+        {
+          "name": "Get Fee by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/fees/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "fees",
+                "1"
+              ]
+            }
+          },
+          "description": "Xem chi tiết một mức phí."
+        },
+        {
+          "name": "Get Fees by Type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/fees/by-type/Dien",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "fees",
+                "by-type",
+                "Dien"
+              ]
+            }
+          },
+          "description": "Lọc phí theo loại: điện, nước, phòng, dịch vụ."
+        }
+      ],
+      "description": "Sinh viên xem bảng giá các loại phí hiện hành."
+    },
+    {
+      "name": "💵 Admin - Price Tiers (Bậc Giá)",
+      "item": [
+        {
+          "name": "Create Price Tier",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Loai\": \"Dien\",\n  \"ThuTu\": 1,\n  \"TuSo\": 0,\n  \"DenSo\": 50,\n  \"DonGia\": 1500,\n  \"TrangThai\": true\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/price-tiers",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "price-tiers"
+              ]
+            }
+          },
+          "description": "Tạo bậc giá mới. Ví dụ: Bậc 2 điện: 51-100kWh, 2,000đ/kWh."
+        },
+        {
+          "name": "Delete Price Tier",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/price-tiers/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "price-tiers",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm bậc giá. Không xóa bậc đầu tiên (ngưỡng 0)."
+        },
+        {
+          "name": "Get All Price Tiers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/price-tiers",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "price-tiers"
+              ]
+            }
+          },
+          "description": "Lấy danh sách bậc giá điện/nước. Mỗi bậc: từ kWh → đến kWh, đơn giá."
+        },
+        {
+          "name": "Get Price Tier by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/price-tiers/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "price-tiers",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết một bậc giá."
+        },
+        {
+          "name": "Get Price Tiers by Type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Lấy danh sách bậc giá theo loại (Điện/Nước)",
+            "url": {
+              "raw": "{{gateway}}/admin/api/price-tiers/by-type/Điện",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "price-tiers",
+                "by-type",
+                "Điện"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has success and data', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Lọc bậc giá theo loại: `Dien` hoặc `Nuoc`."
+        },
+        {
+          "name": "Update Price Tier",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Loai\": \"Dien\",\n  \"ThuTu\": 1,\n  \"TuSo\": 0,\n  \"DenSo\": 50,\n  \"DonGia\": 1800,\n  \"TrangThai\": true\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/price-tiers/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "price-tiers",
+                "1"
+              ]
+            }
+          },
+          "description": "Cập nhật đơn giá hoặc ngưỡng bậc."
+        }
+      ],
+      "description": "Cấu hình bậc giá điện theo kWh (bậc thang). Ví dụ: 0-50kWh: 1,800đ, 51-100kWh: 2,000đ."
+    },
+    {
+      "name": "📄 Admin - Receipts (Biên Lai)",
+      "item": [
+        {
+          "name": "Create Receipt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaHoaDon\": 1,\n  \"SoTienThu\": 550000,\n  \"NgayThu\": \"2024-01-10T00:00:00\",\n  \"PhuongThucThanhToan\": \"Tiền mặt\",\n  \"NguoiThu\": \"admin\",\n  \"GhiChu\": \"Thanh toán đầy đủ\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/receipts",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "receipts"
+              ]
+            }
+          },
+          "description": "Tạo biên lai khi sinh viên thanh toán. Tự động cập nhật trạng thái hóa đơn."
+        },
+        {
+          "name": "Delete Receipt",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/receipts/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "receipts",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm biên lai. Tự động đưa hóa đơn về trạng thái Chưa thanh toán."
+        },
+        {
+          "name": "Get All Receipts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/receipts?maSinhVien=1&maHoaDon=1&ngay=2024-01-10",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "receipts"
+              ],
+              "query": [
+                {
+                  "key": "maSinhVien",
+                  "value": "1"
+                },
+                {
+                  "key": "maHoaDon",
+                  "value": "1"
+                },
+                {
+                  "key": "ngay",
+                  "value": "2024-01-10"
+                }
+              ]
+            }
+          },
+          "description": "Lấy danh sách biên lai thanh toán. Lọc: theo sinh viên, ngày, phương thức thanh toán."
+        },
+        {
+          "name": "Get Receipt by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/receipts/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "receipts",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết biên lai: hóa đơn gốc, số tiền, ngày thu, người thu, phương thức."
+        },
+        {
+          "name": "Update Receipt",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaHoaDon\": 1,\n  \"SoTienThu\": 600000,\n  \"NgayThu\": \"2024-01-10T00:00:00\",\n  \"PhuongThucThanhToan\": \"Chuyển khoản\",\n  \"NguoiThu\": \"admin\",\n  \"GhiChu\": \"Đã điều chỉnh số tiền\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/receipts/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "receipts",
+                "1"
+              ]
+            }
+          },
+          "description": "Sửa biên lai: cập nhật số tiền, phương thức thanh toán, ghi chú."
+        }
+      ],
+      "description": "Ghi nhận thanh toán hóa đơn. Biên lai xác nhận sinh viên đã thanh toán đủ số tiền."
+    },
+    {
+      "name": "📄 User - Receipts (Biên Lai Cá Nhân)",
+      "item": [
+        {
+          "name": "Get My Receipts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/receipts/my",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "receipts",
+                "my"
+              ]
+            }
+          },
+          "description": "Xem danh sách biên lai đã thanh toán."
+        }
+      ],
+      "description": "Sinh viên xem danh sách biên lai đã thanh toán."
+    },
+    {
+      "name": "📊 Admin - Reports (Báo Cáo)",
+      "item": [
+        {
+          "name": "Calculate Electricity Cost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/reports/calculate-electricity?soKwh=120&thang=1&nam=2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "reports",
+                "calculate-electricity"
+              ],
+              "query": [
+                {
+                  "key": "soKwh",
+                  "value": "120"
+                },
+                {
+                  "key": "thang",
+                  "value": "1"
+                },
+                {
+                  "key": "nam",
+                  "value": "2024"
+                }
+              ]
+            }
+          },
+          "description": "Tính tiền điện theo bậc giá. Đầu vào: số kWh tiêu thụ → trả về tổng tiền theo bậc.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"soKwh\": 150,\n    \"tongTienDien\": 270000,\n    \"chiTiet\": [\n      {\n        \"bac\": 1,\n        \"tuKwh\": 0,\n        \"denKwh\": 50,\n        \"donGia\": 1800,\n        \"soKwhTieuThu\": 50,\n        \"thanhTien\": 90000\n      },\n      {\n        \"bac\": 2,\n        \"tuKwh\": 51,\n        \"denKwh\": 100,\n        \"donGia\": 2000,\n        \"soKwhTieuThu\": 50,\n        \"thanhTien\": 100000\n      },\n      {\n        \"bac\": 3,\n        \"tuKwh\": 101,\n        \"denKwh\": 9999,\n        \"donGia\": 2500,\n        \"soKwhTieuThu\": 50,\n        \"thanhTien\": 125000\n      }\n    ]\n  }\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Calculate Water Cost",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/reports/calculate-water?soKhoi=25&thang=1&nam=2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "reports",
+                "calculate-water"
+              ],
+              "query": [
+                {
+                  "key": "soKhoi",
+                  "value": "25"
+                },
+                {
+                  "key": "thang",
+                  "value": "1"
+                },
+                {
+                  "key": "nam",
+                  "value": "2024"
+                }
+              ]
+            }
+          },
+          "description": "Tính tiền nước theo số khối. Áp dụng ngưỡng tối thiểu từ cấu hình."
+        },
+        {
+          "name": "Debt Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/reports/debt",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "reports",
+                "debt"
+              ]
+            }
+          },
+          "description": "Danh sách sinh viên có công nợ: số hóa đơn chưa trả, tổng tiền nợ, số ngày quá hạn.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"mssv\": \"SV001\",\n    \"hoTen\": \"Nguyễn Văn A\",\n    \"sdt\": \"0123456789\",\n    \"email\": \"nguyenvana@email.com\",\n    \"soPhong\": \"A101\",\n    \"tenToaNha\": \"Tòa A\",\n    \"soHoaDonChuaTra\": 2,\n    \"tongCongNo\": 1500000,\n    \"hanThanhToanGanNhat\": \"2026-03-15T00:00:00\",\n    \"soNgayQuaHan\": 10\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Electricity Water Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/reports/electricity-water?thang=1&nam=2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "reports",
+                "electricity-water"
+              ],
+              "query": [
+                {
+                  "key": "thang",
+                  "value": "1"
+                },
+                {
+                  "key": "nam",
+                  "value": "2024"
+                }
+              ]
+            }
+          },
+          "description": "Báo cáo tiêu thụ điện nước: chỉ số cũ, chỉ số mới, số kWh/m³ đã dùng theo phòng."
+        },
+        {
+          "name": "Generate Monthly Bills",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/bills/calculate-monthly?thang=1&nam=2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "bills",
+                "calculate-monthly"
+              ],
+              "query": [
+                {
+                  "key": "thang",
+                  "value": "1"
+                },
+                {
+                  "key": "nam",
+                  "value": "2024"
+                }
+              ]
+            }
+          },
+          "description": "Chạy tạo hóa đơn hàng loạt cho tháng/năm chỉ định. Kết hợp: phí phòng + tính điện + tính nước."
+        },
+        {
+          "name": "Occupancy Rate Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/reports/occupancy-rate?thang=1&nam=2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "reports",
+                "occupancy-rate"
+              ],
+              "query": [
+                {
+                  "key": "thang",
+                  "value": "1"
+                },
+                {
+                  "key": "nam",
+                  "value": "2024"
+                }
+              ]
+            }
+          },
+          "description": "Báo cáo tỷ lệ lấp đầy theo tòa nhà trong một tháng. Tính: (phòng có người / tổng phòng) × 100%.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"tenToaNha\": \"Tòa A\",\n    \"tongSoPhong\": 50,\n    \"soPhongCoNguoi\": 40,\n    \"tyLeLapDay\": 80\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Revenue Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/reports/revenue?thang=1&nam=2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "reports",
+                "revenue"
+              ],
+              "query": [
+                {
+                  "key": "thang",
+                  "value": "1"
+                },
+                {
+                  "key": "nam",
+                  "value": "2024"
+                }
+              ]
+            }
+          },
+          "description": "Báo cáo doanh thu tháng: tổng hóa đơn, đã thanh toán, chưa thanh toán, quá hạn.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"thang\": 3,\n    \"nam\": 2026,\n    \"tongSoHoaDon\": 50,\n    \"tongDoanhThu\": 37500000,\n    \"daThanhToan\": 30000000,\n    \"chuaThanhToan\": 5000000,\n    \"quaHan\": 2500000\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Violations Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/reports/violations?thang=1&nam=2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "reports",
+                "violations"
+              ],
+              "query": [
+                {
+                  "key": "thang",
+                  "value": "1"
+                },
+                {
+                  "key": "nam",
+                  "value": "2024"
+                }
+              ]
+            }
+          },
+          "description": "Báo cáo vi phạm: danh sách vi phạm trong tháng, loại, mức phạt, trạng thái xử lý."
+        }
+      ],
+      "description": "Báo cáo tổng hợp: tỷ lệ lấp đầy, doanh thu, công nợ, tiêu thụ điện nước, kỷ luật. Lọc theo tháng/năm."
+    },
+    {
+      "name": "📋 Admin - Contracts (Hợp Đồng)",
+      "item": [
+        {
+          "name": "Create Contract",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"MaGiuong\": 1,\n  \"NgayBatDau\": \"2024-01-01T00:00:00\",\n  \"NgayKetThuc\": \"2024-12-31T00:00:00\",\n  \"GiaPhong\": 2000000,\n  \"TrangThai\": \"Chờ duyệt\",\n  \"GhiChu\": \"Hợp đồng năm học 2024 - Lưu ý: Hợp đồng cần được xác nhận (confirm) để có hiệu lực và gán phòng cho sinh viên\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/contracts",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "contracts"
+              ]
+            }
+          },
+          "description": "Tạo hợp đồng mới: gán sinh viên vào một giường cụ thể. Tự động cập nhật trạng thái giường."
+        },
+        {
+          "name": "Delete Contract",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/contracts/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "contracts",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm hợp đồng. Tự động giải phóng giường (trạng thái → Trống)."
+        },
+        {
+          "name": "Extend Contract",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SoThangGiaHan\": 6\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/contracts/1/extend",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "contracts",
+                "1",
+                "extend"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('object');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Gia hạn hợp đồng thêm N tháng. Tự động cập nhật ngày kết thúc và ghi chú.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Gia hạn hợp đồng thành công thêm 6 tháng\",\n  \"data\": {\n    \"maHopDong\": 1,\n    \"ngayBatDau\": \"2026-01-01T00:00:00\",\n    \"ngayKetThuc\": \"2026-07-01T00:00:00\",\n    \"trangThai\": \"Có hiệu lực\"\n  }\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get All Contracts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/contracts",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "contracts"
+              ]
+            }
+          },
+          "description": "Lấy danh sách hợp đồng. Lọc: theo sinh viên, trạng thái (Có hiệu lực/Hết hạn)."
+        },
+        {
+          "name": "Get Contract by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/contracts/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "contracts",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết hợp đồng: sinh viên, giường, ngày bắt đầu/kết thúc, giá phòng."
+        },
+        {
+          "name": "Get Current Contract by Student",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Lấy hợp đồng hiện tại có hiệu lực của sinh viên",
+            "url": {
+              "raw": "{{gateway}}/admin/api/contracts/student/1/current",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "contracts",
+                "student",
+                "1",
+                "current"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    if (jsonData.data) {",
+                  "        pm.expect(jsonData.data).to.be.an('object');",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Lấy hợp đồng hiện tại của một sinh viên (trạng thái: Có hiệu lực)."
+        },
+        {
+          "name": "Update Contract",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"MaGiuong\": 1,\n  \"NgayBatDau\": \"2024-01-01T00:00:00\",\n  \"NgayKetThuc\": \"2025-12-31T00:00:00\",\n  \"GiaPhong\": 2200000,\n  \"TrangThai\": \"Có hiệu lực\",\n  \"GhiChu\": \"Gia hạn hợp đồng\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/contracts/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "contracts",
+                "1"
+              ]
+            }
+          },
+          "description": "Cập nhật hợp đồng: gia hạn, đổi giường, cập nhật trạng thái."
+        }
+      ],
+      "description": "Quản lý hợp đồng thuê phòng: tạo, gia hạn, cập nhật trạng thái. Gắn sinh viên với giường cụ thể."
+    },
+    {
+      "name": "📋 User - Contracts (Hợp Đồng Cá Nhân)",
+      "item": [
+        {
+          "name": "Confirm Contract",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/contracts/my/1/confirm",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "contracts",
+                "my",
+                "1",
+                "confirm"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    if (jsonData.message) {",
+                  "        pm.expect(jsonData.message).to.be.a('string');",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xác nhận (ký) hợp đồng điện tử. Sau khi xác nhận → chờ Admin/Officer duyệt.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"maHopDong\": 1,\n    \"trangThai\": \"Đã xác nhận\",\n    \"message\": \"Xác nhận hợp đồng thành công. Hợp đồng đang chờ nhân viên duyệt.\"\n  }\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get My Contracts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/contracts/my",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "contracts",
+                "my"
+              ]
+            }
+          },
+          "description": "Xem tất cả hợp đồng của mình (quá khứ + hiện tại)."
+        },
+        {
+          "name": "Get My Current Contract",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/contracts/my/current",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "contracts",
+                "my",
+                "current"
+              ]
+            }
+          },
+          "description": "Xem hợp đồng đang có hiệu lực: ngày bắt đầu, ngày kết thúc, giá phòng."
+        }
+      ],
+      "description": "Sinh viên xem và xác nhận hợp đồng thuê phòng. Xác nhận = ký hợp đồng điện tử."
+    },
+    {
+      "name": "📝 Admin - Registrations (Đơn Đăng Ký)",
+      "item": [
+        {
+          "name": "Create Registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"MaPhongDeXuat\": 2,\n  \"TrangThai\": \"Đang chờ\",\n  \"LyDo\": \"Đăng ký phòng mới\",\n  \"NgayDangKy\": \"2024-01-01T00:00:00\",\n  \"GhiChu\": \"Tạo mới đơn đăng ký\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/registrations",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "registrations"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200/201', function () {",
+                  "    pm.response.to.have.status([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Đăng ký phòng mới: chọn phòng mong muốn, ghi lý do và ghi chú."
+        },
+        {
+          "name": "Delete Registration",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/registrations/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "registrations",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xóa mềm đơn đăng ký."
+        },
+        {
+          "name": "Get All Registrations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Trả về danh sách đơn đăng ký với đầy đủ dữ liệu hiển thị (TenSinhVien, MSSV, Lop, Khoa, PhongDeXuat, ToaNhaDeXuat, metadata NgayTao/NgayCapNhat).",
+            "url": {
+              "raw": "{{gateway}}/admin/api/registrations",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "registrations"
+              ]
+            }
+          },
+          "description": "Lấy danh sách đơn đăng ký phòng. Lọc: trạng thái (Chờ duyệt/Đã duyệt/Từ chối)."
+        },
+        {
+          "name": "Get Registration by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Phản hồi chi tiết 1 đơn đăng ký kèm thông tin mở rộng của sinh viên và phòng đề xuất (TenSinhVien, MSSV, Lop, Khoa, PhongDeXuat, ToaNhaDeXuat).",
+            "url": {
+              "raw": "{{gateway}}/admin/api/registrations/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "registrations",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết đơn đăng ký: sinh viên, phòng mong muốn, ngày đăng ký, lý do."
+        },
+        {
+          "name": "Update Registration",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"MaPhongDeXuat\": 2,\n  \"TrangThai\": \"Đã duyệt\",\n  \"LyDo\": \"Đăng ký phòng mới\",\n  \"NgayDangKy\": \"2024-01-01T00:00:00\",\n  \"GhiChu\": \"Phê duyệt và phân phòng\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/registrations/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "registrations",
+                "1"
+              ]
+            }
+          },
+          "description": "Duyệt hoặc từ chối đơn. **Duyệt** = tự động tạo hợp đồng + gán giường trống đầu tiên."
+        }
+      ],
+      "description": "Duyệt đơn đăng ký phòng của sinh viên. Duyệt = tạo hợp đồng + gán giường. Từ chối = cập nhật trạng thái."
+    },
+    {
+      "name": "📝 User - Registrations (Đăng Ký)",
+      "item": [
+        {
+          "name": "Create Registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaPhongDeXuat\": null,\n  \"LyDo\": \"Đăng ký phòng mới\",\n  \"GhiChu\": \"Đăng ký phòng mới\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/user/api/registrations",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "registrations"
+              ]
+            }
+          },
+          "description": "Đăng ký phòng mới: chọn phòng mong muốn, ghi lý do và ghi chú."
+        },
+        {
+          "name": "Get My Registrations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Danh sách đơn đăng ký của sinh viên hiện tại, bao gồm các trường TenSinhVien, MSSV, PhongDeXuat, ToaNhaDeXuat và audit time.",
+            "url": {
+              "raw": "{{gateway}}/user/api/registrations/my-registrations",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "registrations",
+                "my-registrations"
+              ]
+            }
+          },
+          "description": "Xem danh sách đơn đăng ký của mình và trạng thái (Chờ duyệt/Đã duyệt/Từ chối)."
+        }
+      ],
+      "description": "Sinh viên đăng ký phòng mới: chọn phòng mong muốn, ghi ly do và ghi chú."
+    },
+    {
+      "name": "📢 Admin - Overdue Notices (Thông Báo Quá Hạn)",
+      "item": [
+        {
+          "name": "Create Overdue Notice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"MaHoaDon\": 1,\n  \"NgayThongBao\": \"2024-01-20T00:00:00\",\n  \"NoiDung\": \"Hóa đơn đã quá hạn thanh toán\",\n  \"TrangThai\": \"Chưa xử lý\",\n  \"GhiChu\": \"Thông báo lần 1\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/overdue-notices",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "overdue-notices"
+              ]
+            }
+          },
+          "description": "Tạo thông báo quá hạn: gắn sinh viên, hóa đơn quá hạn, ngày, nội dung nhắc nhở."
+        },
+        {
+          "name": "Delete Overdue Notice",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/overdue-notices/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "overdue-notices",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm thông báo quá hạn."
+        },
+        {
+          "name": "Get All Overdue Notices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/overdue-notices",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "overdue-notices"
+              ]
+            }
+          },
+          "description": "Lấy danh sách thông báo quá hạn. Lọc: theo sinh viên, trạng thái, ngày thông báo."
+        },
+        {
+          "name": "Get Overdue Notice by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/overdue-notices/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "overdue-notices",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết thông báo: sinh viên, hóa đơn, ngày thông báo, nội dung."
+        },
+        {
+          "name": "Update Overdue Notice",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"MaHoaDon\": 1,\n  \"NgayThongBao\": \"2024-01-20T00:00:00\",\n  \"NoiDung\": \"Hóa đơn đã quá hạn thanh toán\",\n  \"TrangThai\": \"Đã xử lý\",\n  \"GhiChu\": \"Sinh viên đã thanh toán\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/overdue-notices/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "overdue-notices",
+                "1"
+              ]
+            }
+          },
+          "description": "Cập nhật trạng thái: Đã gửi → Đã thanh toán (khi sinh viên trả tiền)."
+        }
+      ],
+      "description": "Tự động tạo thông báo quá hạn thanh toán cho sinh viên có hóa đơn quá hạn."
+    },
+    {
+      "name": "🔄 Admin - Change Requests (Yêu Cầu Chuyển Phòng)",
+      "item": [
+        {
+          "name": "Create Change Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"PhongHienTai\": 1,\n  \"PhongMongMuon\": 2,\n  \"LyDo\": \"Gần thư viện hơn\",\n  \"NgayYeuCau\": \"2024-01-10T00:00:00\",\n  \"TrangThai\": \"Đang chờ\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/change-requests",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "change-requests"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200/201', function () {",
+                  "    pm.response.to.have.status([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Gửi yêu cầu chuyển phòng: phòng mong muốn, lý do."
+        },
+        {
+          "name": "Delete Change Request",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/change-requests/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "change-requests",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xóa mềm yêu cầu chuyển phòng."
+        },
+        {
+          "name": "Get All Change Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/change-requests",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "change-requests"
+              ]
+            }
+          },
+          "description": "Lấy danh sách yêu cầu chuyển phòng. Lọc: trạng thái (Chờ duyệt/Đã duyệt/Từ chối)."
+        },
+        {
+          "name": "Get Change Request by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/change-requests/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "change-requests",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết yêu cầu chuyển phòng: phòng cũ → phòng mới, lý do."
+        },
+        {
+          "name": "Update Change Request",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"PhongHienTai\": 1,\n  \"PhongMongMuon\": 2,\n  \"LyDo\": \"Gần thư viện hơn\",\n  \"NgayYeuCau\": \"2024-01-15T00:00:00\",\n  \"TrangThai\": \"Đã duyệt\",\n  \"GhiChu\": \"Đã chuyển phòng thành công\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/change-requests/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "change-requests",
+                "1"
+              ]
+            }
+          },
+          "description": "Duyệt hoặc từ chối. **Duyệt** = cập nhật thông tin phòng mới cho sinh viên + cập nhật hợp đồng."
+        }
+      ],
+      "description": "Xử lý yêu cầu chuyển phòng: duyệt hoặc từ chối. Duyệt = cập nhật thông tin phòng mới cho sinh viên."
+    },
+    {
+      "name": "🔄 User - Change Requests (Yêu Cầu Chuyển Phòng)",
+      "item": [
+        {
+          "name": "Create Change Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PhongHienTai\": 1,\n  \"PhongMongMuon\": 2,\n  \"LyDo\": \"Gần thư viện hơn\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/user/api/change-requests",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "change-requests"
+              ]
+            }
+          },
+          "description": "Gửi yêu cầu chuyển phòng: phòng mong muốn, lý do."
+        },
+        {
+          "name": "Get My Change Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/change-requests/my-requests",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "change-requests",
+                "my-requests"
+              ]
+            }
+          },
+          "description": "Xem danh sách yêu cầu chuyển phòng và trạng thái của mình."
+        }
+      ],
+      "description": "Sinh viên gửi yêu cầu chuyển phòng: phòng hiện tại → phòng mong muốn, kèm lý do."
+    },
+    {
+      "name": "🔔 User - Notifications (Thông Báo)",
+      "item": [
+        {
+          "name": "Get My Notification by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/notifications/my/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "notifications",
+                "my",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('object');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xem chi tiết một thông báo cụ thể."
+        },
+        {
+          "name": "Get My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/notifications/my",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "notifications",
+                "my"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xem danh sách thông báo: quá hạn thanh toán, duyệt/từ chối đơn, kỷ luật.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"maThongBao\": 1,\n      \"maSinhVien\": 1,\n      \"ngayThongBao\": \"2026-03-20T00:00:00\",\n      \"noiDung\": \"Bạn đã quá hạn thanh toán 5 ngày. Vui lòng thanh toán trước ngày 15/03/2026.\",\n      \"trangThai\": \"Đã gửi\"\n    }\n  ]\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        }
+      ],
+      "description": "Sinh viên nhận thông báo: quá hạn thanh toán, duyệt/từ chối đơn đăng ký, thông báo kỷ luật."
+    },
+    {
+      "name": "🧾 Admin - Bills (Hóa Đơn)",
+      "item": [
+        {
+          "name": "Calculate Monthly Bills",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/bills/calculate-monthly?thang=1&nam=2024",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "bills",
+                "calculate-monthly"
+              ],
+              "query": [
+                {
+                  "key": "thang",
+                  "value": "1"
+                },
+                {
+                  "key": "nam",
+                  "value": "2024"
+                }
+              ]
+            }
+          },
+          "description": "Tạo hóa đơn hàng tháng tự động cho TẤT CẢ sinh viên có hợp đồng hiệu lực. Tính: phí phòng + điện + nước.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Tạo hóa đơn tháng 3/2026 thành công\",\n  \"generated\": 50\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Create Bill",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"MaPhong\": null,\n  \"MaHopDong\": null,\n  \"Thang\": 1,\n  \"Nam\": 2024,\n  \"TongTien\": 550000,\n  \"TrangThai\": \"Chưa thanh toán\",\n  \"HanThanhToan\": \"2024-01-15T00:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/bills",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "bills"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200/201', function () {",
+                  "    pm.response.to.have.status([200, 201]);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Tạo hóa đơn thủ công cho một sinh viên. Thường dùng khi cần sửa/hủy hóa đơn tự động."
+        },
+        {
+          "name": "Delete Bill",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/bills/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "bills",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm hóa đơn. Không xóa nếu đã có biên lai thanh toán."
+        },
+        {
+          "name": "Get All Bills",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/bills?maSinhVien=1&thang=1&nam=2024&trangThai=Chưa%20thanh%20toán",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "bills"
+              ],
+              "query": [
+                {
+                  "key": "maSinhVien",
+                  "value": "1"
+                },
+                {
+                  "key": "thang",
+                  "value": "1"
+                },
+                {
+                  "key": "nam",
+                  "value": "2024"
+                },
+                {
+                  "key": "trangThai",
+                  "value": "Chưa thanh toán"
+                }
+              ]
+            }
+          },
+          "description": "Lấy danh sách hóa đơn. Lọc: theo sinh viên, tháng, năm, trạng thái thanh toán.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "[\n  {\n    \"maHoaDon\": 1,\n    \"maSinhVien\": 1,\n    \"hoTen\": \"Nguyễn Văn A\",\n    \"thang\": 3,\n    \"nam\": 2026,\n    \"tongTien\": 750000,\n    \"trangThai\": \"Chưa thanh toán\",\n    \"hanThanhToan\": \"2026-03-15T00:00:00\"\n  }\n]",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        },
+        {
+          "name": "Get Bill by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/bills/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "bills",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy chi tiết hóa đơn: thông tin sinh viên, tổng tiền, các khoản chi tiết, trạng thái."
+        },
+        {
+          "name": "Get Bill Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Lấy chi tiết hóa đơn theo ID hóa đơn",
+            "url": {
+              "raw": "{{gateway}}/admin/api/bills/1/details",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "bills",
+                "1",
+                "details"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xem chi tiết các khoản trong hóa đơn: phí phòng, tiền điện, tiền nước, tiền phạt."
+        },
+        {
+          "name": "Update Bill",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MaSinhVien\": 1,\n  \"MaPhong\": 1,\n  \"MaHopDong\": 1,\n  \"Thang\": 1,\n  \"Nam\": 2024,\n  \"TongTien\": 550000,\n  \"TrangThai\": \"Đã thanh toán\",\n  \"HanThanhToan\": \"2024-01-15T00:00:00\",\n  \"NgayThanhToan\": \"2024-01-12T00:00:00\",\n  \"GhiChu\": \"Đã thanh toán đầy đủ\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/bills/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "bills",
+                "1"
+              ]
+            }
+          },
+          "description": "Cập nhật hóa đơn: trạng thái (Chưa thanh toán → Đã thanh toán), số tiền, ghi chú."
+        }
+      ],
+      "description": "Tạo và quản lý hóa đơn hàng tháng: phí phòng + điện + nước. Hỗ trợ tính phí tự động hàng loạt."
+    },
+    {
+      "name": "🧾 User - Bills (Hóa Đơn Cá Nhân)",
+      "item": [
+        {
+          "name": "Get My Bill by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/bills/my/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "bills",
+                "my",
+                "1"
+              ]
+            }
+          },
+          "description": "Xem chi tiết một hóa đơn cụ thể."
+        },
+        {
+          "name": "Get My Bill Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "description": "Lấy chi tiết hóa đơn của tôi theo ID hóa đơn",
+            "url": {
+              "raw": "{{gateway}}/user/api/bills/my/1/details",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "bills",
+                "my",
+                "1",
+                "details"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response format is correct', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "    pm.expect(jsonData.success).to.be.true;",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "description": "Xem chi tiết các khoản trong hóa đơn: phân tích từng khoản phí."
+        },
+        {
+          "name": "Get My Bills",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/user/api/bills/my",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "user",
+                "api",
+                "bills",
+                "my"
+              ]
+            }
+          },
+          "description": "Xem tất cả hóa đơn của mình: phí phòng, điện, nước hàng tháng và trạng thái.",
+          "response": [
+            {
+              "name": "Example Response",
+              "status": "200",
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"maHoaDon\": 1,\n      \"thang\": 3,\n      \"nam\": 2026,\n      \"tongTien\": 750000,\n      \"trangThai\": \"Chưa thanh toán\",\n      \"hanThanhToan\": \"2026-03-15T00:00:00\"\n    }\n  ]\n}",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{token}}"
+                }
+              ],
+              "code": 200,
+              "_postman_variableScope": "environment"
+            }
+          ]
+        }
+      ],
+      "description": "Sinh viên xem hóa đơn hàng tháng của mình: tiền phòng, điện, nước và trạng thái thanh toán."
+    },
+    {
+      "name": "🛏️ Admin - Beds (Giường)",
+      "item": [
+        {
+          "name": "Create Bed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SoGiuong\": \"2\",\n  \"MaPhong\": 1,\n  \"TrangThai\": \"Trống\",\n  \"MoTa\": \"Giường dưới\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/beds",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "beds"
+              ]
+            }
+          },
+          "description": "Tạo giường mới trong một phòng. Mô tả: giường trên, giường dưới, giường đơn."
+        },
+        {
+          "name": "Delete Bed",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/beds/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "beds",
+                "1"
+              ]
+            }
+          },
+          "description": "Xóa mềm giường. Không xóa được nếu đang có hợp đồng."
+        },
+        {
+          "name": "Get All Beds",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/beds",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "beds"
+              ]
+            }
+          },
+          "description": "Lấy danh sách tất cả giường trong hệ thống. Lọc theo: phòng, trạng thái."
+        },
+        {
+          "name": "Get Bed by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gateway}}/admin/api/beds/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "beds",
+                "1"
+              ]
+            }
+          },
+          "description": "Lấy thông tin một giường: số giường (1, 2...), phòng, trạng thái (Trống/Đã cho thuê)."
+        },
+        {
+          "name": "Update Bed",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SoGiuong\": \"2\",\n  \"MaPhong\": 1,\n  \"TrangThai\": \"Đã có người\",\n  \"MoTa\": \"Giường đã được sử dụng\"\n}"
+            },
+            "url": {
+              "raw": "{{gateway}}/admin/api/beds/1",
+              "host": [
+                "{{gateway}}"
+              ],
+              "path": [
+                "admin",
+                "api",
+                "beds",
+                "1"
+              ]
+            }
+          },
+          "description": "Cập nhật trạng thái giường: Trống ↔ Đã cho thuê. Mô tả: vị trí giường."
+        }
+      ],
+      "description": "Quản lý giường trong từng phòng. Mỗi phòng có nhiều giường (giường trên, giường dưới)."
+    }
+  ],
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "admin",
+      "value": "http://localhost:8001"
+    },
+    {
+      "key": "user",
+      "value": "http://localhost:8002"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
